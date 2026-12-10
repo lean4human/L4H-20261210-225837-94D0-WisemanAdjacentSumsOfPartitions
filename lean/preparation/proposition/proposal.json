@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $n$, write each partition of $n$ as a weakly decreasing list of positive parts $q=(q_1,\\ldots,q_r)$.",
+      "id": "partition-domain",
+      "lean_fragment": "∀ q : List ℕ,\n    q ≠ [] →\n    q.Pairwise (· ≥ ·) →\n    (∀ a ∈ q, 0 < a) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The first sums of a composition $x=(x_1,\\ldots,x_{r+1})$ with all parts greater than one are\n$$\n(x_1+x_2,\\; x_2+x_3,\\; \\ldots,\\; x_r+x_{r+1}).\n$$",
+      "id": "ordered-composition-witness",
+      "lean_fragment": "∃ x : List ℕ, x ≠ [] ∧ (∀ b ∈ x, 2 ≤ b) ∧\n        List.zipWith (· + ·) x x.tail = q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $q$ fails to be the first sums of any such composition if and only if its least part $q_r$ is less than four.",
+      "id": "least-part-characterization",
+      "lean_fragment": "((¬ ∃ x : List ℕ, x ≠ [] ∧ (∀ b ∈ x, 2 ≤ b) ∧\n        List.zipWith (· + ·) x x.tail = q) ↔\n      ∃ a ∈ q, a < 4)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ce86831df3b9e6ae6a71b17b4047d51eee4cb846",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement expresses the two-way characterization using weakly decreasing lists of positive partition parts and position-by-position equality of adjacent sums.",
+      "credit": "Gus Wiseman posed the conjecture in OEIS A391620. The entry is credited to him on December 30, 2025. Trureturing later proved the ordered characterization in Lean.",
+      "motivation": "The conjecture replaces a search for a composition realizing a given partition by a test on the partition's least part. It identifies the partitions counted by the sequence at every positive index.",
+      "statement": "For every positive integer $n$, write each partition of $n$ as a weakly decreasing list of positive parts $q=(q_1,\\ldots,q_r)$. The first sums of a composition $x=(x_1,\\ldots,x_{r+1})$ with all parts greater than one are\n$$\n(x_1+x_2,\\; x_2+x_3,\\; \\ldots,\\; x_r+x_{r+1}).\n$$\nProve that $q$ fails to be the first sums of any such composition if and only if its least part $q_r$ is less than four.",
+      "title": "Wiseman’s conjecture on partitions that are adjacent sums"
+    },
+    "zh": {
+      "contribution": "形式化用由正整数部件组成的弱递减列表表示划分，并用相邻和列表的逐项相等表达表示条件，保留原猜想的两个方向。",
+      "credit": "格斯·威斯曼在整数数列在线百科全书的 A391620 条目提出这个猜想，条目署名日期为二〇二五年十二月三十日。Trureturing 后来给出了这一有序表述的 Lean 证明。",
+      "motivation": "这个猜想把寻找能表示给定划分的有序拆分，化为检验划分的最小部件是否小于四。它也说明该数列在每个正整数指标处数的是哪些划分。",
+      "statement": "给定任意正整数 $n$，将 $n$ 的每个整数划分写成由正整数部件组成的弱递减列表 $q=(q_1,\\ldots,q_r)$。对每个部件都大于一的有序拆分 $x=(x_1,\\ldots,x_{r+1})$，定义其相邻和列表（first sums）为\n$$\n(x_1+x_2,\\; x_2+x_3,\\; \\ldots,\\; x_r+x_{r+1}).\n$$\n证明：$q$ 无法表示为任何这样一个有序拆分的相邻和列表，当且仅当它的最小部件 $q_r$ 小于四。",
+      "title": "威斯曼关于整数划分的相邻和表示猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-225837-94D0-WisemanAdjacentSumsOfPartitions",
+  "review_scope": {
+    "boundary_cases": "Index zero and the empty partition are outside the source. The least part equal to four lies on the realizable side, and repeated partition parts are allowed.",
+    "correspondence": {
+      "conclusion": "A partition has no permitted adjacent-sums representation if and only if it has a part strictly below four.",
+      "correspondence": "Every admitted Lean list is a partition of its own positive sum. Its last part is least, and its equality to zipWith of a list and its tail is exactly the source's ordered relation.",
+      "definitions": "Use the weakly decreasing positive list of partition parts and compare it in order with the consecutive sums of a composition whose parts are at least two.",
+      "hypotheses": "The partition index is positive. The partition list is nonempty, weakly decreasing, and positive, and the realizing composition has no prescribed total or part order.",
+      "reviewer": "site-review-rFKQNoI1HsYP_xnt6i9tgIGJyaCFSbdDb1jBzp58pxs",
+      "scope": "The target is the per-partition characterization for all positive indices. The complementary count follows from it. Ranked classes, numbers of witnesses, and arbitrary-order composition targets are separate.",
+      "source_statement": "Gus Wiseman's OEIS A391620 COMMENTS identifies the partitions counted in NAME as exactly those whose least part is less than four."
+    },
+    "dependencies": "The target uses Lean lists, natural arithmetic, and zipWith on a list and its tail. The fixed prior proof is credited separately from the original conjecture.",
+    "domains": "Natural number lists represent positive partitions when nonempty, weakly decreasing, and positive at every entry. Natural number witness lists have entries at least two.",
+    "nonvacuity": "Every positive index has a singleton partition. The part three gives a nonrealizable singleton and part four gives a realizable singleton using two parts of size two.",
+    "preparer": "site-publication-ce86831df3b9e6ae6a71b17b4047d51eee4cb846",
+    "reviewer": "site-review-rFKQNoI1HsYP_xnt6i9tgIGJyaCFSbdDb1jBzp58pxs",
+    "source_sha256": "cfaf4535f784fd6d63253165de7086fdd3380f9d4613904ffe602ca456e76555",
+    "target_digest": "8d6414796e3b19346bdb7e52cffa57d4e5f415158742590eaddb1bc64ef9eed4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gus Wiseman"
+    ],
+    "locator": "OEIS A391620, COMMENTS, first paragraph (definition of first sums) and second paragraph (the sentence beginning “Conjecture”). NAME gives the positive index and the condition on composition parts. EXAMPLE and MATHEMATICA specify the ordered partition reading.",
+    "path": "README.md",
+    "prior_credit": "Gus Wiseman posed the characterization in OEIS A391620. The cited fixed Trureturing theorem proves both directions by establishing the lower bound on adjacent sums and reconstructing a realizing composition from right to left.",
+    "revision": "ce86831df3b9e6ae6a71b17b4047d51eee4cb846",
+    "sha256": "cfaf4535f784fd6d63253165de7086fdd3380f9d4613904ffe602ca456e76555"
+  },
+  "source_digest": "cfaf4535f784fd6d63253165de7086fdd3380f9d4613904ffe602ca456e76555",
+  "sources": {
+    "README.md": {
+      "sha256": "cfaf4535f784fd6d63253165de7086fdd3380f9d4613904ffe602ca456e76555"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Enumerative.Partition.Basic\n\ndef wishpool_target_prop : Prop :=\n  ∀ q : List ℕ,\n    q ≠ [] →\n    q.Pairwise (· ≥ ·) →\n    (∀ a ∈ q, 0 < a) →\n    ((¬ ∃ x : List ℕ, x ≠ [] ∧ (∀ b ∈ x, 2 ≤ b) ∧\n        List.zipWith (· + ·) x x.tail = q) ↔\n      ∃ a ∈ q, a < 4)\n",
+    "state": "preparing",
+    "target_digest": "8d6414796e3b19346bdb7e52cffa57d4e5f415158742590eaddb1bc64ef9eed4"
+  },
+  "target_id": "proposition"
+}

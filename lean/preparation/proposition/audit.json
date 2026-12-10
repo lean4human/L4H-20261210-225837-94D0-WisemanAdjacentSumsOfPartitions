@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty list would encode index zero and is excluded. Positive singletons are included and require no pairwise comparison.",
+      "clause": "partition-domain",
+      "conclusion": "Quantifying over the admitted lists covers exactly the partitions in the conjecture. The conclusion depends only on the part list, so the separate index can be recovered from it.",
+      "definitions": "A partition is represented by its weakly decreasing positive part list. The pairwise relation compares earlier entries to later ones and permits equality.",
+      "dependencies": "The domain uses Mathlib natural number order and Lean lists. The frozen proposition does not require a separate counting theorem or a formalization of partition enumerators.",
+      "hypotheses": "The Lean hypotheses enforce a nonempty list, weak decrease, and positivity of every entry. These match the positive index and part conventions in the manuscript.",
+      "nonvacuity": "The singleton list containing any given positive index is an admitted partition. Repeated entries such as two parts both equal to four are also admitted.",
+      "quantifiers": "For every positive integer index, every partition at that index is included. Conversely every admitted list has a unique index given by its positive sum.",
+      "scope_and_credit": "The positive index comes from the NAME and OFFSET of Wiseman's OEIS entry. The decreasing order is supported by the entry's EXAMPLE and MATHEMATICA enumerator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A witness with zero or one entry has no adjacent sums. Since the partition is nonempty, such a witness cannot satisfy the list equality.",
+      "clause": "ordered-composition-witness",
+      "conclusion": "For a target of length r, equality with the zipped list forces exactly r plus one witness parts. The assertion under the outer negation is precisely ordered realizability.",
+      "definitions": "Zipping the list with its tail by addition gives consecutive sums in position order. Equality here compares the full lists position by position.",
+      "dependencies": "The witness clause uses natural number addition, tail, and zipWith. No sorting or permutation of the adjacent sums is applied.",
+      "hypotheses": "The source's integer parts greater than one become natural parts at least two. The witness has no prescribed total and no monotonicity requirement.",
+      "nonvacuity": "The source gives the ordered partition with parts five and four as the adjacent sums of the composition with parts three, two, and two.",
+      "quantifiers": "For each target list the witness ranges over natural number lists, and every entry of a candidate witness must satisfy the lower bound.",
+      "scope_and_credit": "Wiseman's OEIS COMMENTS defines first sums. The EXAMPLE and the recurrence applied to IntegerPartitions in MATHEMATICA confirm the ordered reading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The threshold is strict on the nonrealizable side. The singleton partition with part three is nonrealizable and the singleton with part four is realized by two parts of size two.",
+      "clause": "least-part-characterization",
+      "conclusion": "The equivalence asserts both implications. A failed realization forces a part below four, and a part below four precludes every permitted realization.",
+      "definitions": "A weakly decreasing nonempty list ends in its least part. Some part is below four exactly when that least part is below four.",
+      "dependencies": "Equivalence of a small member and a small last part uses nonemptiness and weak decrease. No rank or witness multiplicity claim enters the target.",
+      "hypotheses": "The comparison is on nonempty weakly decreasing lists of positive natural numbers, with witnesses restricted to natural parts of size at least two.",
+      "nonvacuity": "There are admitted partitions on both sides of the threshold. The characterization applies to each partition and is not limited to agreement of total counts.",
+      "quantifiers": "For every admitted partition, nonexistence of any realizing composition is equivalent to the existence of a partition part below four.",
+      "scope_and_credit": "The characterization is Wiseman's conjecture in OEIS A391620 COMMENTS. The later Trureturing declaration wiseman_conjecture proves both directions for the ordered lists.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "78fca3f65ebc7c827a37c5ef05032dbce60a5c2ee9f67fbab6b786d583be5d0f",
+  "repository": "lean4human/L4H-20261210-225837-94D0-WisemanAdjacentSumsOfPartitions",
+  "reviewer_operation": "site-review-rFKQNoI1HsYP_xnt6i9tgIGJyaCFSbdDb1jBzp58pxs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original NAME and OFFSET give all positive indices and the bound on the parts of a realizing composition. COMMENTS defines ordered first sums and expressly identifies the counted partitions by the least-part threshold. EXAMPLE and MATHEMATICA confirm the order. The frozen manuscript and Lean preserve the full membership characterization, including both implications. The CROSSREFS statements on multiplicity, ranks, and composition targets have distinct scope.",
+  "source_digest": "cfaf4535f784fd6d63253165de7086fdd3380f9d4613904ffe602ca456e76555",
+  "target_id": "proposition"
+}
