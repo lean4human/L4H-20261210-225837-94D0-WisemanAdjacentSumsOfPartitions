@@ -24,6 +24,30 @@
           "value": "该刻画把相邻和表示的存在性问题化为对划分最小部件的阈值判断，并确定了该 OEIS 数列在每个正整数指标处所计数的划分。"
         }
       },
+      "review": {
+        "boundary_cases": "Index zero and the empty partition are outside the source. The least part equal to four lies on the realizable side, and repeated partition parts are allowed.",
+        "correspondence": {
+          "conclusion": "A partition has no permitted adjacent-sums representation if and only if it has a part strictly below four.",
+          "correspondence": "Every admitted Lean list is a partition of its own positive sum. Its last part is least, and its equality to zipWith of a list and its tail is exactly the source's ordered relation.",
+          "definitions": "Use the weakly decreasing positive list of partition parts and compare it in order with the consecutive sums of a composition whose parts are at least two.",
+          "hypotheses": "The partition index is positive. The partition list is nonempty, weakly decreasing, and positive, and the realizing composition has no prescribed total or part order.",
+          "reviewer": "site-review-rFKQNoI1HsYP_xnt6i9tgIGJyaCFSbdDb1jBzp58pxs",
+          "scope": "The target is the per-partition characterization for all positive indices. The complementary count follows from it. Ranked classes, numbers of witnesses, and arbitrary-order composition targets are separate.",
+          "source_statement": "Gus Wiseman's OEIS A391620 COMMENTS identifies the partitions counted in NAME as exactly those whose least part is less than four."
+        },
+        "dependencies": "The target uses Lean lists, natural arithmetic, and zipWith on a list and its tail. The fixed prior proof is credited separately from the original conjecture.",
+        "domains": "Natural number lists represent positive partitions when nonempty, weakly decreasing, and positive at every entry. Natural number witness lists have entries at least two.",
+        "evidence": {
+          "audit_sha256": "d03236b3d427ac6bbc0db342e8e0dfd0ce1d306d8c60e08afc390a34fe4b9542",
+          "owner_pull_request": 1,
+          "proposal_sha256": "78fca3f65ebc7c827a37c5ef05032dbce60a5c2ee9f67fbab6b786d583be5d0f"
+        },
+        "nonvacuity": "Every positive index has a singleton partition. The part three gives a nonrealizable singleton and part four gives a realizable singleton using two parts of size two.",
+        "preparer": "site-publication-ce86831df3b9e6ae6a71b17b4047d51eee4cb846",
+        "reviewer": "site-review-rFKQNoI1HsYP_xnt6i9tgIGJyaCFSbdDb1jBzp58pxs",
+        "source_sha256": "cfaf4535f784fd6d63253165de7086fdd3380f9d4613904ffe602ca456e76555",
+        "target_digest": "8d6414796e3b19346bdb7e52cffa57d4e5f415158742590eaddb1bc64ef9eed4"
+      },
       "source": {
         "authors": [
           "Gus Wiseman"
@@ -34,7 +58,7 @@
         "revision": "ce86831df3b9e6ae6a71b17b4047d51eee4cb846",
         "sha256": "cfaf4535f784fd6d63253165de7086fdd3380f9d4613904ffe602ca456e76555"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8d6414796e3b19346bdb7e52cffa57d4e5f415158742590eaddb1bc64ef9eed4"
     }
   }
