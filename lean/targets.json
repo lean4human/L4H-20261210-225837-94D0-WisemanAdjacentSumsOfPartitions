@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-225837-94D0-WisemanAdjacentSumsOfPartitions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $n$, write each partition of $n$ as a weakly decreasing list of positive parts $q=(q_1,\\ldots,q_r)$. The first sums of a composition $x=(x_1,\\ldots,x_{r+1})$ with all parts greater than one are\n$$\n(x_1+x_2,\\; x_2+x_3,\\; \\ldots,\\; x_r+x_{r+1}).\n$$\nProve that $q$ fails to be the first sums of any such composition if and only if its least part $q_r$ is less than four.",
+          "title": "Wiseman’s conjecture on partitions that are adjacent sums",
+          "value": "The characterization reduces an existence question about adjacent sums to a threshold on the smallest part of a partition. It also identifies the partitions counted by the OEIS sequence at every positive index."
+        },
+        "zh": {
+          "statement": "给定任意正整数 $n$，将 $n$ 的每个整数划分写成由正整数部件组成的弱递减列表 $q=(q_1,\\ldots,q_r)$。对每个部件都大于一的有序拆分 $x=(x_1,\\ldots,x_{r+1})$，定义其相邻和列表（first sums）为\n$$\n(x_1+x_2,\\; x_2+x_3,\\; \\ldots,\\; x_r+x_{r+1}).\n$$\n证明：$q$ 无法表示为任何这样一个有序拆分的相邻和列表，当且仅当它的最小部件 $q_r$ 小于四。",
+          "title": "威斯曼关于整数划分的相邻和表示猜想",
+          "value": "该刻画把相邻和表示的存在性问题化为对划分最小部件的阈值判断，并确定了该 OEIS 数列在每个正整数指标处所计数的划分。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gus Wiseman"
+        ],
+        "locator": "OEIS A391620, COMMENTS, first paragraph (definition of first sums) and second paragraph (the sentence beginning “Conjecture”). NAME gives the positive index and the condition on composition parts. EXAMPLE and MATHEMATICA specify the ordered partition reading.",
+        "path": "README.md",
+        "prior_credit": "Gus Wiseman posed the characterization in OEIS A391620. The cited fixed Trureturing theorem proves both directions by establishing the lower bound on adjacent sums and reconstructing a realizing composition from right to left.",
+        "revision": "ce86831df3b9e6ae6a71b17b4047d51eee4cb846",
+        "sha256": "cfaf4535f784fd6d63253165de7086fdd3380f9d4613904ffe602ca456e76555"
+      },
+      "state": "preparing",
+      "target_digest": "8d6414796e3b19346bdb7e52cffa57d4e5f415158742590eaddb1bc64ef9eed4"
+    }
+  }
 }
